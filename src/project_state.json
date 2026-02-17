@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Build an RSS-to-social auto-poster app that stores the user's Explodely affiliate cash-page URLs and automatically rotates them in posts, with weighted rotation favoring higher-performing links.",
+  "architectural_notes": [
+    "Maintain a cash-page URL pool and select a link per post via a rotation strategy (random vs weighted)."
+  ],
+  "known_issues": [
+    "Previous build attempt failed; user requested a simplified retry."
+  ],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-a-simple-frontend-screen-to-manage-cash-page-links-display-a-table-list-of-all-links-with-label-url-weight-successcount-and-actions-to-edit-weight-label-increment-success-add-link-and-delete-link",
+      "title": "Create a simple frontend screen to manage cash-page links: display a table/list of all links with label, url, weight, successCount, and actions to edit weight/label, increment success, add link, and delete link.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-simple-generate-post-draft-area-in-the-frontend-that-1-lets-the-user-enter-a-short-post-text-title-body-2-fetches-a-weighted-rotated-link-from-the-backend-and-3-outputs-a-draft-text-that-appends-the-selected-cash-page-url-on-a-new-line-for-copy-paste",
+      "title": "Add a simple “Generate Post Draft” area in the frontend that: (1) lets the user enter a short post text (title/body), (2) fetches a weighted-rotated link from the backend, and (3) outputs a draft text that appends the selected cash-page URL on a new line for copy/paste.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-coherent-simple-visual-theme-across-the-frontend-colors-typography-spacing-suitable-for-a-lightweight-tool-app-keep-the-layout-minimal-with-clear-sections-link-manager-draft-generator-avoid-blue-purple-as-primary-brand-colors",
+      "title": "Apply a coherent, simple visual theme across the frontend (colors, typography, spacing) suitable for a lightweight “tool” app; keep the layout minimal with clear sections (Link Manager, Draft Generator). Avoid blue/purple as primary brand colors.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-frontend-draft-generator-to-support-generating-a-draft-using-the-backend-s-best-performing-cash-page-link-in-addition-to-the-existing-weighted-rotated-random-flow-with-user-facing-copy-in-english",
+      "title": "Update the frontend Draft Generator to support generating a draft using the backend’s best-performing cash page link (in addition to the existing weighted-rotated/random flow), with user-facing copy in English.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-improve-the-existing-weighted-rotated-draft-generation-so-it-no-longer-relies-on-a-hardcoded-max-of-10-links-when-picking-an-index-instead-derive-the-selection-in-a-way-that-works-for-any-number-of-stored-cash-pages",
+      "title": "Improve the existing weighted-rotated draft generation so it no longer relies on a hardcoded max of 10 links when picking an index; instead, derive the selection in a way that works for any number of stored cash pages.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Store a list of the user's cash-page (affiliate) URLs inside the app for use in auto-posts",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Rotate cash-page URLs automatically when generating posts (random rotation)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Support weighted rotation so higher-performing/successful cash-page links are chosen more often",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Simplify the build/implementation approach for the weighted rotation + rotation flow (retry with simpler design)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Store the user’s Explodely cash-page URLs in the app backend as persisted records, each with: id, url, label (derived from tid or editable), weight (integer), and successCount (integer). Seed the backend with the exact URLs provided by the user.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Implement a simple weighted-rotation algorithm in the backend that selects one cash-page URL based on its weight (higher weight = higher probability). Provide a backend method to return a single selected link record.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Add backend CRUD methods to manage cash-page links: list all, add new link, update label, update weight, and delete link. Add a backend method to increment a link’s successCount and (optionally) automatically increase its weight using a simple rule (e.g., weight = baseWeight + successCount), keeping the rule consistent and documented in code comments.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Add a backend method that returns the single “best-performing” cash page link to use for a “most effective” post draft, using a deterministic rule based on existing stored metrics (prefer highest successCount; break ties by highest weight; break remaining ties by lowest id).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Cash Link Rotator",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

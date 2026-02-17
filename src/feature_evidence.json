@@ -1,0 +1,43 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-update-the-frontend-draft-generator-to-support-generating-a-draft-using-the-backend-s-best-performing-cash-page-link-in-addition-to-the-existing-weighted-rotated-random-flow-with-user-facing-copy-in-english",
+      "featureTitle": "Update the frontend Draft Generator to support generating a draft using the backend’s best-performing cash page link (in addition to the existing weighted-rotated/random flow), with user-facing copy in English.",
+      "files": [
+        "frontend/src/features/drafts/DraftGenerator.tsx",
+        "frontend/src/hooks/useDraftGenerator.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-improve-the-existing-weighted-rotated-draft-generation-so-it-no-longer-relies-on-a-hardcoded-max-of-10-links-when-picking-an-index-instead-derive-the-selection-in-a-way-that-works-for-any-number-of-stored-cash-pages",
+      "featureTitle": "Improve the existing weighted-rotated draft generation so it no longer relies on a hardcoded max of 10 links when picking an index; instead, derive the selection in a way that works for any number of stored cash pages.",
+      "files": [
+        "frontend/src/features/drafts/DraftGenerator.tsx",
+        "frontend/src/hooks/useDraftGenerator.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

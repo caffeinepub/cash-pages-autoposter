@@ -1,0 +1,18 @@
+{
+  "backend/main.mo": "Motoko canister managing cash pages with CRUD, sorting helpers, and success/weight updates.",
+  "feature_evidence.json": "Feature evidence listing two frontend draft-generation features with related files and metadata.",
+  "frontend-file-summaries.txt": "Prewritten summaries describing major frontend components, hooks, and config files.",
+  "frontend/index.css": "Tailwind base styles defining monochrome OKLCH color variables for light and dark themes.",
+  "frontend/index.html": "Basic HTML shell mounting the React app via main.tsx.",
+  "frontend/src/App.tsx": "Main React component seeding backend data and rendering link management and draft generator UI.",
+  "frontend/src/features/cashPages/LinkManager.tsx": "UI for adding, editing, deleting, and tracking cash page links using React Query and shadcn/ui.",
+  "frontend/src/features/drafts/DraftGenerator.tsx": "Draft generator UI providing weighted and most‑effective link generation with copy support.",
+  "frontend/src/hooks/useActor.ts": "Hook creating and caching an authenticated or anonymous backend actor, refreshing queries on change.",
+  "frontend/src/hooks/useCashPages.ts": "React hook that loads cash pages and provides mutations to add, update, increment success, and delete them with query invalidation.",
+  "frontend/src/hooks/useDraftGenerator.ts": "Provides functions to generate drafts using either a weighted-random or most-effective cash page, tracking loading state.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Implements Internet Identity auth context handling login, stored identity loading, logout, and exposing auth status flags.",
+  "frontend/src/index.css": "Tailwind base styles and custom CSS variables defining color themes for light and dark modes.",
+  "frontend/src/main.tsx": "Application entry that sets up React Query and Internet Identity providers before rendering the app.",
+  "frontend/tailwind.config.js": "Tailwind configuration extending theme colors, typography, container settings, animations, and plugins.",
+  "project_state.json": "Project metadata describing current features, requirements, issues, and architectural notes."
+}

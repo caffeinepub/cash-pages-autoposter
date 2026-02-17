@@ -1,0 +1,85 @@
+{
+  "kind": "build_request",
+  "title": "Add “Most Effective” post draft generation using best-performing cash-page link",
+  "projectName": "Cash Link Rotator",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-7",
+      "text": "Add a backend method that returns the single “best-performing” cash page link to use for a “most effective” post draft, using a deterministic rule based on existing stored metrics (prefer highest successCount; break ties by highest weight; break remaining ties by lowest id).",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Create a post draft with a weighted-rotated cash page link\nfor me that will be most effective"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A new backend method exists that returns one CashPageView representing the best-performing link using: successCount desc, then weight desc, then id asc.",
+        "If no cash pages exist, the method traps with a clear error (consistent with existing backend behavior).",
+        "The method does not mutate state."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Update the frontend Draft Generator to support generating a draft using the backend’s best-performing cash page link (in addition to the existing weighted-rotated/random flow), with user-facing copy in English.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Create a post draft with a weighted-rotated cash page link\nfor me that will be most effective"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Draft Generator UI includes an additional action (e.g., a second button) that generates a draft using the best-performing link.",
+        "When used, the generated draft is the user-entered text plus a newline plus the selected cash-page URL, and the UI shows the selected link as it does today.",
+        "The existing “Generate Draft” behavior remains available and unchanged."
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Improve the existing weighted-rotated draft generation so it no longer relies on a hardcoded max of 10 links when picking an index; instead, derive the selection in a way that works for any number of stored cash pages.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Create a post draft with a weighted-rotated cash page link"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generating a weighted-rotated draft works when there are fewer than 10 links and when there are more than 10 links (no “Invalid index” trap caused by frontend assumptions).",
+        "No user-facing text mentions an assumed maximum number of links."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor in backend/main.mo (no additional backend services).",
+    "Only generate backend/migration.mo if an actual state migration is required.",
+    "Do not edit any files under frontend/src/components/ui or other frontend immutable paths listed in SYSTEM_CONTEXT; compose existing UI components instead.",
+    "Use English for any user-facing text."
+  ],
+  "nonGoals": [
+    "Writing actual marketing copy/content for the user’s post (the app should generate drafts from user-provided text plus a selected link).",
+    "Adding external analytics, third-party integrations, or any off-platform storage."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-17T16:18:21.812Z",
+  "summary": "Frontend Draft Generator was updated to add a “Most Effective” action and the draft-generation hook now derives the index from the actual number of cash pages instead of a hardcoded maximum. Backend shows new effectiveness comparison logic, but the diff summary does not provide evidence of a new public backend method that returns the single best-performing cash page.",
+  "missing_requirements": [
+    {
+      "id": "REQ-7",
+      "requirement": "Add a backend method that returns the single best-performing cash page link using successCount desc, then weight desc, then id asc; trap if no cash pages; must not mutate state.",
+      "reason": "The diff shows a new comparator (compareByEffectiveness) but does not show any new public backend method (e.g., getMostEffectiveCashPage) that returns a CashPageView, traps when no pages exist, and does not mutate state. The frontend hook calls actor.getMostEffectiveCashPage(), but the backend implementation is not evidenced in the provided backend diff (truncated).",
+      "evidence": [
+        "backend/main.mo (truncated): adds CashPage.compareByEffectiveness but no shown public method returning best-performing CashPageView",
+        "frontend/src/hooks/useDraftGenerator.ts: calls actor.getMostEffectiveCashPage()"
+      ]
+    }
+  ],
+  "hallucinated_features": [],
+  "confidence": 0.64,
+  "changed_files": [
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/src/features/drafts/DraftGenerator.tsx",
+    "frontend/src/hooks/useDraftGenerator.ts",
+    "project_state.json"
+  ]
+}

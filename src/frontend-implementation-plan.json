@@ -1,0 +1,48 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Add “Most Effective” draft generation and remove hardcoded link max",
+  "requirements": [
+    {
+      "id": "REQ-8",
+      "summary": "Add a “Most Effective” draft-generation action that uses the backend’s best-performing cash-page link while keeping the existing generate flow unchanged.",
+      "acceptanceCriteria": [
+        "Draft Generator UI includes an additional action (e.g., a second button) that generates a draft using the best-performing link.",
+        "When used, the generated draft is the user-entered text plus a newline plus the selected cash-page URL, and the UI shows the selected link as it does today.",
+        "The existing “Generate Draft” behavior remains available and unchanged."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useDraftGenerator.ts",
+          "operation": "modify",
+          "description": "Extend the draft generator hook to expose an additional function (e.g., generateMostEffectiveDraft) that retrieves the best-performing cash page via the backend actor (using getMostEffectiveCashPage or the existing most-effective draft capability) and returns { draft: `${text}\\n${url}`, selectedLink: url }. Keep the existing generateDraft behavior intact. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/drafts/DraftGenerator.tsx",
+          "operation": "modify",
+          "description": "Update the Draft Generator UI to add a second action button (e.g., “Generate Most Effective Draft”) wired to the new hook function, while leaving the current “Generate Draft” button unchanged. Ensure the selected link display and copy-to-clipboard behavior work for both flows. Use existing shadcn-ui components (Button, Card, Textarea, Label) without editing immutable ui component files; compose them as-is. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Remove the frontend’s hardcoded 10-link assumption by deriving a valid selection index from the actual number of stored cash pages.",
+      "acceptanceCriteria": [
+        "Generating a weighted-rotated draft works when there are fewer than 10 links and when there are more than 10 links (no “Invalid index” trap caused by frontend assumptions).",
+        "No user-facing text mentions an assumed maximum number of links."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useDraftGenerator.ts",
+          "operation": "modify",
+          "description": "Replace the hardcoded Math.random()*10 index selection with logic that derives the index from the current number of cash pages (e.g., fetch listCashPages and use its length to pick a safe index). Ensure behavior works for any list size and handles empty lists gracefully (by surfacing/returning an error state consistent with existing UI patterns). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/drafts/DraftGenerator.tsx",
+          "operation": "modify",
+          "description": "Ensure Draft Generator user-facing copy does not imply any maximum number of links (keep English copy). If needed, adjust the card description/help text while continuing to use existing shadcn-ui components. Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

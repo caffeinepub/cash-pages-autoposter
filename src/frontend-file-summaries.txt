@@ -1,0 +1,9 @@
+{
+  "frontend/src/App.tsx": "Main application component that seeds the backend with cash page URLs on load and renders the LinkManager and DraftGenerator sections with header and footer.",
+  "frontend/src/features/cashPages/LinkManager.tsx": "Complete link management UI with table display, inline editing, add/delete operations, and success tracking using shadcn/ui components.",
+  "frontend/src/features/drafts/DraftGenerator.tsx": "Draft generation interface with two action buttons - one for weighted-random draft generation and one for most-effective draft generation, displaying the combined draft with copy functionality.",
+  "frontend/src/hooks/useCashPages.ts": "React Query hooks for all cash page CRUD operations (list, add, update label/weight, increment success, delete) with automatic cache invalidation.",
+  "frontend/src/hooks/useDraftGenerator.ts": "Custom hook that manages draft generation state with two methods: generateDraft (weighted-random selection based on actual page count) and generateMostEffectiveDraft (best-performing link), both calling the backend actor.",
+  "frontend/src/index.css": "Global styles with OKLCH-based monochrome color system for light and dark modes, avoiding blue/purple primary colors.",
+  "frontend/tailwind.config.js": "Tailwind configuration with custom color tokens mapped to CSS variables and minimal border radius for a clean utility-tool aesthetic."
+}

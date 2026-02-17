@@ -1,0 +1,66 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-17T16:18:21.814Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 3,
+    "implemented": 2,
+    "items": [
+      {
+        "id": "REQ-7",
+        "summary": "Add a backend method that returns the single “best-performing” cash page link to use for a “most effective” post draft, using a deterministic rule based on existing stored metrics (prefer highest successCount; break ties by highest weight; break remaining ties by lowest id).",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-8",
+        "summary": "Update the frontend Draft Generator to support generating a draft using the backend’s best-performing cash page link (in addition to the existing weighted-rotated/random flow), with user-facing copy in English.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useDraftGenerator.ts",
+          "frontend/src/features/drafts/DraftGenerator.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useDraftGenerator.ts",
+          "frontend/src/features/drafts/DraftGenerator.tsx"
+        ]
+      },
+      {
+        "id": "REQ-9",
+        "summary": "Improve the existing weighted-rotated draft generation so it no longer relies on a hardcoded max of 10 links when picking an index; instead, derive the selection in a way that works for any number of stored cash pages.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useDraftGenerator.ts",
+          "frontend/src/features/drafts/DraftGenerator.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useDraftGenerator.ts",
+          "frontend/src/features/drafts/DraftGenerator.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "build-request.json",
+    "build-template/README.md",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/features/drafts/DraftGenerator.tsx",
+    "frontend/src/hooks/useDraftGenerator.ts",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}
